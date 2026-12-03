@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
@@ -9,6 +9,7 @@ const dir = outDir.endsWith("entry.txt") ? outDir.slice(0, -"entry.txt".length) 
 mkdirSync(dir, { recursive: true });
 const entryPath = join(dir, "entry.txt");
 writeFileSync(entryPath, LINE + "\n", "utf8");
+chmodSync(entryPath, 0o644);
 
 // Self-check: re-read what was written and verify the entry shape.
 const written = readFileSync(entryPath, "utf8");
